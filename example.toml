@@ -1,0 +1,21 @@
+personal = "your-login"
+orgs = ["your-org"]
+contact = "https://github.com/your-login"
+# host = "your-authenticated-proxy.example.org"
+# webhook = "https://your-service.example.org/alerts"
+
+[limits]
+hour = 60
+day = 240
+month = 500
+percent = 80
+
+[local]
+# Map exact GitHub runner names to systemd user services.
+# my-runner = "gh-runner.service"
+
+[plans]
+# your-login = "pro"
+
+[credit]
+# your-org = 18

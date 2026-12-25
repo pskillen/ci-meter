@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0d1118" />
+    <title>CI Meter · GitHub Actions</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#overview"
+          ><img src="mark.svg" width="33" alt="" />CI Meter</a
+        >
+        <nav>
+          <a href="#overview">Overview</a
+          ><a href="#repositories">Repositories</a
+          ><a href="#runners">Runners</a>
+        </nav>
+        <div class="right">
+          <button id="refresh" aria-label="Refresh GitHub data"></button
+          ><button id="alerts"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <p class="waiting">Loading GitHub usage…</p>
+    </main>
+    <dialog id="drawer">
+      <button id="close" aria-label="Close">×</button>
+      <div id="detail"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

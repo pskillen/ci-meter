@@ -1,0 +1,15 @@
+[Unit]
+Description=Workbench GitHub Actions usage dashboard
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/workbench/ci-meter/app
+ExecStart=%h/workbench/ci-meter/app/.venv/bin/python server.py --config %h/workbench/ci-meter/config.toml --state %h/.local/state/ci-meter --port 9714
+UMask=0077
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

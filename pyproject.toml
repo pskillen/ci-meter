@@ -1,0 +1,6 @@
+[project]
+name = "ci-meter"
+version = "1.0.0"
+description = "A local GitHub Actions usage dashboard"
+requires-python = ">=3.11"
+dependencies = ["pywebpush>=2.0,<3"]

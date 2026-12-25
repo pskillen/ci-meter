@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.toml
+!pyproject.toml
+!example.toml
+*.json
+*.db*
+*.pem
+.env*
+tmp/
