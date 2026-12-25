@@ -38,6 +38,15 @@ def validate(sub):
             raise ValueError("Bad key")
 
 
+def push_contact(contact):
+    # py-vapid validates HTTPS subjects as bare origins. Keep older configs
+    # containing a profile URL working without sending its path or query.
+    url = urlsplit(contact)
+    if url.scheme == "https" and url.hostname:
+        return f"https://{url.hostname}"
+    return contact
+
+
 class Alerts:
     def __init__(self, root, cfg):
         self.path = root / "push.json"
@@ -74,7 +83,7 @@ class Alerts:
                 ttl=3600,
                 vapid_private_key=self.key,
                 requests_session=Direct(),
-                vapid_claims={"sub": self.cfg["contact"]},
+                vapid_claims={"sub": push_contact(self.cfg.get("contact", ""))},
             )
         if not 200 <= response.status_code < 300:
             raise ValueError("Delivery failed")

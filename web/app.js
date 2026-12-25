@@ -469,8 +469,18 @@ async function post(path, body = {}) {
     headers: { "Content-Type": "application/json", "X-CI-Meter": "1" },
     body: JSON.stringify(body),
   });
-  const result = await res.json();
-  if (!res.ok) throw Error(result.error || "Request failed");
+  const result = await res.json().catch(() => null);
+  if (res.redirected || [401, 403].includes(res.status))
+    throw Error("Access denied. Reload CI Meter and sign in again.");
+  if (!res.ok)
+    throw Error(
+      result?.error ||
+        `Request failed (HTTP ${res.status}). Try again shortly.`,
+    );
+  if (result?.ok !== true)
+    throw Error(
+      "Unexpected response from CI Meter. Reload the page and try again.",
+    );
 }
 function toast(text) {
   $("toast").textContent = text;

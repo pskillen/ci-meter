@@ -1,6 +1,6 @@
 personal = "your-login"
 orgs = ["your-org"]
-contact = "https://github.com/your-login"
+contact = "https://your-site.example.org"
 # host = "your-authenticated-proxy.example.org"
 # webhook = "https://your-service.example.org/alerts"
 

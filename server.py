@@ -12,6 +12,8 @@ from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from py_vapid import VapidException
+
 from collect import Unavailable, load, refresh
 from notify import Alerts
 from usage import dashboard, warnings
@@ -181,6 +183,11 @@ class Handler(BaseHTTPRequestHandler):
                 )
             else:
                 return self.send_error(404)
+        except VapidException:
+            return self.reply(
+                {"error": "Push signing failed. Check the server’s Web Push contact."},
+                status=422,
+            )
         except (ValueError, KeyError, TypeError, AttributeError):
             return self.reply(
                 {"error": "Check the push subscription and try again."}, status=400
