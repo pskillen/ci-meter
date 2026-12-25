@@ -40,7 +40,7 @@ GitHub reports are authoritative for hosted minutes and USD amounts. Each owner 
 
 ## Notifications
 
-Under **Alerts**, choose **Enable push** on each device and allow notifications. Use **Send test** to verify delivery. On iOS, first add the HTTPS page to your Home Screen. Supported push endpoints include Chrome, Firefox and Safari. The contact must be a valid HTTPS URL or mailto address. Private repo and workflow names may appear on the lock screen.
+Under **Alerts**, choose **Enable push** on each device and allow notifications. Use **Send test** to verify delivery. On iOS, first add the HTTPS page to your Home Screen. Supported push endpoints include Chrome, Firefox and Safari. Use your own HTTPS origin (such as `https://example.org`) or a `mailto:` address as the contact. For HTTPS contacts only the hostname is sent with the scheme. Private repo and workflow names may appear on the lock screen.
 
 For HTTP delivery, set `webhook` to a trusted endpoint in the private config. Use HTTPS off the local machine. The server posts JSON like this and expects a 2xx response.
 
@@ -54,6 +54,7 @@ Defaults flag 80% allowance use, any overage, charges outside the private list, 
 
 ```sh
 uv run --locked python -m unittest -v
+node test_web.cjs
 ```
 
 Tests use synthetic data, a loopback webhook receiver and a mocked Web Push transport.

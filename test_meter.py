@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 import collect
-from notify import Alerts, validate
+from notify import Alerts, push_contact, validate
 from usage import dashboard, runner, warnings
 
 NOW = datetime(2026, 2, 5, 12, tzinfo=UTC)
@@ -194,6 +194,14 @@ class Push(unittest.TestCase):
             server.shutdown()
             self.assertEqual(messages, [alert])
 
+    def test_normalize_contact(self):
+        self.assertEqual(
+            push_contact("https://example.org/u?x=1"), "https://example.org"
+        )
+        self.assertEqual(
+            push_contact("mailto:ops@example.org"), "mailto:ops@example.org"
+        )
+
     def test_push_restricts_targets_and_encrypts(self):
         def b64(raw):
             return base64.urlsafe_b64encode(raw).decode().rstrip("=")
@@ -213,7 +221,9 @@ class Push(unittest.TestCase):
             tempfile.TemporaryDirectory() as path,
             patch("requests.Session.post") as send,
         ):
-            push = Alerts(Path(path), CONFIG)
+            push = Alerts(
+                Path(path), dict(CONFIG, contact="https://example.org/profile")
+            )
             response = requests.Response()
             response.status_code = 201
             send.return_value = response
